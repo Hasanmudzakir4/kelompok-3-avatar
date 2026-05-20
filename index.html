@@ -8,8 +8,8 @@
   </head>
   <body>
     <!-- ══════════════════════════════════════════
-       LOADING SCREEN
-  ══════════════════════════════════════════ -->
+         LOADING SCREEN
+    ══════════════════════════════════════════ -->
     <div id="loading-screen">
       <div class="loader-content">
         <div class="loader-ring"></div>
@@ -21,19 +21,27 @@
     </div>
 
     <!-- ══════════════════════════════════════════
-       BACKGROUND CANVAS — AVATAR ELEMENTS
-  ══════════════════════════════════════════ -->
+         BACKGROUND CANVAS — AVATAR ELEMENTS (global)
+    ══════════════════════════════════════════ -->
     <div id="video-bg">
-      <!-- Canvas animasi elemen Avatar (air, api, angin, bumi) -->
       <canvas id="element-canvas"></canvas>
       <div class="overlay"></div>
     </div>
 
     <!-- ══════════════════════════════════════════
-       HALAMAN 1 — LANDING
-  ══════════════════════════════════════════ -->
+         BACKGROUND VIDEO — untuk halaman main & login
+    ══════════════════════════════════════════ -->
+    <div id="video-bg-mp4">
+      <video autoplay muted loop playsinline id="bg-video">
+        <source src="assets/vidio/bg.mp4" type="video/mp4" />
+      </video>
+      <div class="overlay"></div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         HALAMAN 1 — LANDING
+    ══════════════════════════════════════════ -->
     <section id="page-landing" class="page active">
-      <!-- HUD nama elemen aktif -->
       <div id="elem-hud" aria-hidden="true">
         <div id="elem-hud-name">AIR</div>
         <div id="elem-hud-sub">elemen aktif</div>
@@ -74,7 +82,7 @@
           <button class="btn-ghost" onclick="goTo('login')">Login</button>
         </div>
 
-        <!-- ELEMENT SELECTOR BAR — di dalam flow, tidak overlap tombol -->
+        <!-- ELEMENT SELECTOR BAR -->
         <div class="element-bar" aria-label="Pilih elemen animasi">
           <button
             class="el-btn el-water active"
@@ -119,14 +127,13 @@
         </div>
       </div>
 
-      <!-- Grid dekoratif sudut -->
       <div class="corner-deco top-left"></div>
       <div class="corner-deco bottom-right"></div>
     </section>
 
     <!-- ══════════════════════════════════════════
-       HALAMAN 2 — BIODATA KELOMPOK
-  ══════════════════════════════════════════ -->
+         HALAMAN 2 — BIODATA KELOMPOK
+    ══════════════════════════════════════════ -->
     <section id="page-main" class="page">
       <nav class="top-nav">
         <div class="nav-logo">⬡ KELOMPOK 3</div>
@@ -139,15 +146,41 @@
       </nav>
 
       <div class="main-wrapper">
+        <!-- ── PEMBIMBING (terpisah di atas) ──────── -->
         <div class="section-header">
+          <div class="badge-chip">✦ PEMBIMBING</div>
+          <h2>Guru <span class="gradient-text">Pembimbing</span></h2>
+        </div>
+
+        <div class="pembimbing-block">
+          <div class="pembimbing-card">
+            <div class="pem-avatar">👨‍🏫</div>
+            <div class="pem-info">
+              <div class="badge-chip" style="align-self: flex-start">
+                Pembimbing Kelompok 3
+              </div>
+              <h3 class="pem-name">Raditya Dhimas</h3>
+              <p class="pem-role">Guru Pembimbing — SMK Teknik PAL Surabaya</p>
+              <ul class="pem-details">
+                <li>🏫 SMK Teknik PAL Surabaya</li>
+                <li>📚 Mata Pelajaran: PIL</li>
+                <li>🎓 Pembimbing Kelompok 3 — XI TKJ A</li>
+                <li>⭐ Membimbing dengan penuh dedikasi</li>
+              </ul>
+            </div>
+            <div class="pem-glow"></div>
+          </div>
+        </div>
+
+        <!-- ── ANGGOTA KELOMPOK ─────────────────── -->
+        <div class="section-header" style="margin-top: 48px">
           <div class="badge-chip">✦ ANGGOTA KAMI</div>
           <h2>Kenali <span class="gradient-text">Tim Kami</span></h2>
           <p>Klik kartu anggota untuk melihat biodata lengkap</p>
         </div>
 
-        <!-- KARTU ANGGOTA -->
         <div class="cards-grid">
-          <!-- Pembimbing -->
+          <!-- Anggota 1 — Ketua -->
           <div class="member-card" data-id="ketua" onclick="showBio('ketua')">
             <div class="card-badge">Ketua</div>
             <div class="card-avatar">
@@ -158,7 +191,7 @@
             <div class="card-glow"></div>
           </div>
 
-          <!-- Anggota 1 -->
+          <!-- Anggota 2 -->
           <div
             class="member-card"
             data-id="anggota1"
@@ -173,7 +206,7 @@
             <div class="card-glow"></div>
           </div>
 
-          <!-- Anggota 2 -->
+          <!-- Anggota 3 -->
           <div
             class="member-card"
             data-id="anggota2"
@@ -188,7 +221,7 @@
             <div class="card-glow"></div>
           </div>
 
-          <!-- Anggota 3 -->
+          <!-- Anggota 4 -->
           <div
             class="member-card"
             data-id="anggota3"
@@ -219,8 +252,8 @@
     </section>
 
     <!-- ══════════════════════════════════════════
-       HALAMAN 3 — LOGIN
-  ══════════════════════════════════════════ -->
+         HALAMAN 3 — LOGIN
+    ══════════════════════════════════════════ -->
     <section id="page-login" class="page">
       <nav class="top-nav">
         <div class="nav-logo">⬡ KELOMPOK 3</div>
@@ -278,15 +311,15 @@
           </button>
 
           <p class="hint-accounts">
-            Akun demo: siswa, &nbsp;|&nbsp; password: 123456
+            Akun demo: siswa &nbsp;|&nbsp; password: 123456
           </p>
         </div>
       </div>
     </section>
 
     <!-- ══════════════════════════════════════════
-       HALAMAN 4 — SARAN
-  ══════════════════════════════════════════ -->
+         HALAMAN 4 — SARAN
+    ══════════════════════════════════════════ -->
     <section id="page-saran" class="page">
       <nav class="top-nav">
         <div class="nav-logo">⬡ KELOMPOK 3</div>
@@ -349,8 +382,8 @@
     </section>
 
     <!-- ══════════════════════════════════════════
-       HALAMAN 5 — TERIMA KASIH
-  ══════════════════════════════════════════ -->
+         HALAMAN 5 — TERIMA KASIH
+    ══════════════════════════════════════════ -->
     <section id="page-thanks" class="page">
       <div class="thanks-center">
         <div class="thanks-icon">🌟</div>
@@ -381,23 +414,22 @@
             Kirim Saran Lagi
           </button>
         </div>
-
-        <!-- Animasi bintang -->
         <div class="star-field" aria-hidden="true">
           <span></span><span></span><span></span><span></span> <span></span
           ><span></span><span></span><span></span> <span></span><span></span>
         </div>
       </div>
     </section>
+
     <!-- ══════════════════════════════════════════
-       FOOTER COPYRIGHT
-  ══════════════════════════════════════════ -->
+         FOOTER COPYRIGHT
+    ══════════════════════════════════════════ -->
     <footer id="site-footer">
       <div class="footer-inner">
         <div class="footer-logo">⬡ KELOMPOK 3</div>
         <div class="footer-divider"></div>
         <p class="footer-copy">
-          &copy; 2026 Kelompok 3 &mdash; XI IPA 2. Dibuat dengan
+          &copy; 2026 Kelompok 3 &mdash; XI TKJ A. Dibuat dengan
           <span class="heart">♥</span> untuk tugas sekolah.
         </p>
         <div class="footer-divider"></div>

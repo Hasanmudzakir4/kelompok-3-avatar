@@ -1,8 +1,3 @@
-/* ════════════════════════════════════════════════════
-   KELOMPOK 3 — WEBSITE SEKOLAH FUTURISTIK
-   script.js  —  dengan Animasi Elemen Avatar
-   ════════════════════════════════════════════════════ */
-
 /* ══════════════════════════════════════════════════════
    BAGIAN 1 — DATA
    ══════════════════════════════════════════════════════ */
@@ -727,11 +722,18 @@ function _goTo(pageId) {
     });
   }
 
+  // ✅ TAMBAHKAN INI — switch background canvas vs video
+  const useVideo = pageId === "main" || pageId === "login";
+  const videoBg = document.getElementById("video-bg");
+  const videoBgMp4 = document.getElementById("video-bg-mp4");
+
+  videoBg.classList.toggle("hidden-bg", useVideo);
+  videoBgMp4.classList.toggle("show-bg", useVideo);
+
   // Auto-switch elemen sesuai halaman
   const elem = PAGE_ELEMENT[pageId] || "water";
   setElement(elem);
 
-  // Tampilkan HUD hanya di landing
   const hud = document.getElementById("elem-hud");
   if (hud) hud.style.display = pageId === "landing" ? "block" : "none";
 
