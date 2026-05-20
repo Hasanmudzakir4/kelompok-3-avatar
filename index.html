@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kelompok 3 — Website Presentasi</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ══════════════════════════════════════════
+       LOADING SCREEN
+  ══════════════════════════════════════════ -->
+    <div id="loading-screen">
+      <div class="loader-content">
+        <div class="loader-ring"></div>
+        <div class="loader-ring loader-ring--2"></div>
+        <div class="loader-ring loader-ring--3"></div>
+        <div class="loader-logo">K3</div>
+        <p class="loader-text">Memuat Pengalaman...</p>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+       BACKGROUND CANVAS — AVATAR ELEMENTS
+  ══════════════════════════════════════════ -->
+    <div id="video-bg">
+      <!-- Canvas animasi elemen Avatar (air, api, angin, bumi) -->
+      <canvas id="element-canvas"></canvas>
+      <div class="overlay"></div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+       HALAMAN 1 — LANDING
+  ══════════════════════════════════════════ -->
+    <section id="page-landing" class="page active">
+      <!-- HUD nama elemen aktif -->
+      <div id="elem-hud" aria-hidden="true">
+        <div id="elem-hud-name">AIR</div>
+        <div id="elem-hud-sub">elemen aktif</div>
+      </div>
+
+      <nav class="top-nav">
+        <div class="nav-logo">⬡ KELOMPOK 3</div>
+        <div class="nav-dots">
+          <span class="dot active" data-page="landing"></span>
+          <span class="dot" data-page="main"></span>
+          <span class="dot" data-page="login"></span>
+        </div>
+      </nav>
+
+      <div class="landing-content">
+        <div class="badge-chip">✦ SMK TEKNIK PAL SURABAYA</div>
+        <h1 class="landing-title">
+          Selamat Datang<br />
+          <span class="gradient-text">di Website</span><br />
+          Kelompok 3
+        </h1>
+        <p class="landing-desc">
+          Kami adalah tim muda yang bersemangat, siap berbagi ide, gagasan, dan
+          inovasi dalam satu wadah digital yang modern.
+        </p>
+        <div class="landing-actions">
+          <button class="btn-primary" onclick="goTo('main')">
+            <span>Klik untuk Masuk</span>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </button>
+          <button class="btn-ghost" onclick="goTo('login')">Login</button>
+        </div>
+
+        <!-- ELEMENT SELECTOR BAR — di dalam flow, tidak overlap tombol -->
+        <div class="element-bar" aria-label="Pilih elemen animasi">
+          <button
+            class="el-btn el-water active"
+            onclick="setElement('water')"
+            title="Air"
+          >
+            <span class="el-icon">💧</span>
+            <span class="el-label">AIR</span>
+          </button>
+          <button
+            class="el-btn el-fire"
+            onclick="setElement('fire')"
+            title="Api"
+          >
+            <span class="el-icon">🔥</span>
+            <span class="el-label">API</span>
+          </button>
+          <button
+            class="el-btn el-air"
+            onclick="setElement('air')"
+            title="Angin"
+          >
+            <span class="el-icon">🌪</span>
+            <span class="el-label">ANGIN</span>
+          </button>
+          <button
+            class="el-btn el-earth"
+            onclick="setElement('earth')"
+            title="Bumi"
+          >
+            <span class="el-icon">🌿</span>
+            <span class="el-label">BUMI</span>
+          </button>
+          <button
+            class="el-btn el-all"
+            onclick="setElement('all')"
+            title="Semua"
+          >
+            <span class="el-icon">⬡</span>
+            <span class="el-label">ALL</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid dekoratif sudut -->
+      <div class="corner-deco top-left"></div>
+      <div class="corner-deco bottom-right"></div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+       HALAMAN 2 — BIODATA KELOMPOK
+  ══════════════════════════════════════════ -->
+    <section id="page-main" class="page">
+      <nav class="top-nav">
+        <div class="nav-logo">⬡ KELOMPOK 3</div>
+        <div class="nav-actions">
+          <button class="btn-nav" onclick="goTo('landing')">← Beranda</button>
+          <button class="btn-nav btn-nav--primary" onclick="goTo('login')">
+            Login →
+          </button>
+        </div>
+      </nav>
+
+      <div class="main-wrapper">
+        <div class="section-header">
+          <div class="badge-chip">✦ ANGGOTA KAMI</div>
+          <h2>Kenali <span class="gradient-text">Tim Kami</span></h2>
+          <p>Klik kartu anggota untuk melihat biodata lengkap</p>
+        </div>
+
+        <!-- KARTU ANGGOTA -->
+        <div class="cards-grid">
+          <!-- Pembimbing -->
+          <div class="member-card" data-id="ketua" onclick="showBio('ketua')">
+            <div class="card-badge">Ketua</div>
+            <div class="card-avatar">
+              <div class="avatar-placeholder">👦</div>
+            </div>
+            <h3 class="card-name">Rayhan Maulana Putra</h3>
+            <p class="card-role">Ketua Kelompok 3</p>
+            <div class="card-glow"></div>
+          </div>
+
+          <!-- Anggota 1 -->
+          <div
+            class="member-card"
+            data-id="anggota1"
+            onclick="showBio('anggota1')"
+          >
+            <div class="card-badge">Anggota</div>
+            <div class="card-avatar">
+              <div class="avatar-placeholder">👧</div>
+            </div>
+            <h3 class="card-name">Devi Alvira Cahyaningrum</h3>
+            <p class="card-role">Anggota Kelompok 3</p>
+            <div class="card-glow"></div>
+          </div>
+
+          <!-- Anggota 2 -->
+          <div
+            class="member-card"
+            data-id="anggota2"
+            onclick="showBio('anggota2')"
+          >
+            <div class="card-badge">Anggota</div>
+            <div class="card-avatar">
+              <div class="avatar-placeholder">👦</div>
+            </div>
+            <h3 class="card-name">Muhammad Alif Mandala Putra</h3>
+            <p class="card-role">Anggota Kelompok 3</p>
+            <div class="card-glow"></div>
+          </div>
+
+          <!-- Anggota 3 -->
+          <div
+            class="member-card"
+            data-id="anggota3"
+            onclick="showBio('anggota3')"
+          >
+            <div class="card-badge">Anggota</div>
+            <div class="card-avatar">
+              <div class="avatar-placeholder">👦</div>
+            </div>
+            <h3 class="card-name">Nabil Dava M.Y</h3>
+            <p class="card-role">Anggota Kelompok 3</p>
+            <div class="card-glow"></div>
+          </div>
+        </div>
+
+        <!-- PANEL BIODATA -->
+        <div id="bio-panel" class="bio-panel hidden">
+          <button class="bio-close" onclick="closeBio()">✕</button>
+          <div class="bio-avatar-lg" id="bio-avatar">👦</div>
+          <div class="bio-info">
+            <div class="badge-chip" id="bio-badge">Anggota</div>
+            <h3 id="bio-name">Nama</h3>
+            <p id="bio-role" class="bio-role">Peran</p>
+            <ul id="bio-details" class="bio-details"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+       HALAMAN 3 — LOGIN
+  ══════════════════════════════════════════ -->
+    <section id="page-login" class="page">
+      <nav class="top-nav">
+        <div class="nav-logo">⬡ KELOMPOK 3</div>
+        <button class="btn-nav" onclick="goTo('landing')">← Beranda</button>
+      </nav>
+
+      <div class="form-center">
+        <div class="glass-card login-card">
+          <div class="card-icon">🔐</div>
+          <h2>Login <span class="gradient-text">Member</span></h2>
+          <p class="form-hint">Masuk untuk mengisi saran kelompok</p>
+
+          <div class="input-group">
+            <label>Username</label>
+            <div class="input-wrap">
+              <span class="input-icon">👤</span>
+              <input
+                type="text"
+                id="login-user"
+                placeholder="Masukkan username"
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label>Password</label>
+            <div class="input-wrap">
+              <span class="input-icon">🔒</span>
+              <input
+                type="password"
+                id="login-pass"
+                placeholder="Masukkan password"
+              />
+              <button class="toggle-pass" onclick="togglePass()" type="button">
+                👁
+              </button>
+            </div>
+          </div>
+
+          <div id="login-error" class="error-msg hidden">
+            ⚠ Username atau password salah!
+          </div>
+
+          <button class="btn-primary full" onclick="doLogin()">
+            <span>Masuk Sekarang</span>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          <p class="hint-accounts">
+            Akun demo: siswa, &nbsp;|&nbsp; password: 123456
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+       HALAMAN 4 — SARAN
+  ══════════════════════════════════════════ -->
+    <section id="page-saran" class="page">
+      <nav class="top-nav">
+        <div class="nav-logo">⬡ KELOMPOK 3</div>
+        <button class="btn-nav" onclick="doLogout()">Logout</button>
+      </nav>
+
+      <div class="form-center">
+        <div class="glass-card saran-card">
+          <div class="card-icon">💬</div>
+          <h2>Berikan <span class="gradient-text">Saran</span> Anda</h2>
+          <p class="form-hint">Pendapat Anda sangat berarti bagi kami</p>
+
+          <div class="input-group">
+            <label>Nama Anda</label>
+            <div class="input-wrap">
+              <span class="input-icon">✍️</span>
+              <input
+                type="text"
+                id="saran-nama"
+                placeholder="Nama pengirim (opsional)"
+              />
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label>Saran & Masukan</label>
+            <textarea
+              id="saran-text"
+              rows="5"
+              placeholder="Tuliskan saran, kritik, atau masukan Anda di sini..."
+            ></textarea>
+          </div>
+
+          <div id="saran-success" class="success-msg hidden">
+            ✅ Saran berhasil dikirim! Terima kasih.
+          </div>
+
+          <div class="saran-actions">
+            <button class="btn-primary full" onclick="kirimSaran()">
+              <span>Kirim Saran</span>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+              </svg>
+            </button>
+            <button
+              id="btn-lanjut"
+              class="btn-ghost full hidden"
+              onclick="goTo('thanks')"
+            >
+              Lihat Halaman Terima Kasih →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+       HALAMAN 5 — TERIMA KASIH
+  ══════════════════════════════════════════ -->
+    <section id="page-thanks" class="page">
+      <div class="thanks-center">
+        <div class="thanks-icon">🌟</div>
+        <div class="badge-chip">✦ TERIMA KASIH</div>
+        <h2 class="thanks-title">
+          Apresiasi <span class="gradient-text">Setinggi-tingginya</span>
+        </h2>
+        <p class="thanks-desc">
+          Saran dan masukan Anda telah kami terima dengan tangan terbuka. Kami
+          akan terus berusaha menjadi lebih baik berkat dukungan Anda.
+        </p>
+        <div class="thanks-quote">
+          "Kritik adalah hadiah terbaik yang bisa diberikan untuk pertumbuhan."
+        </div>
+        <div class="thanks-actions">
+          <button class="btn-primary" onclick="goTo('landing')">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M19 12H5M12 5l-7 7 7 7" />
+            </svg>
+            <span>Kembali ke Beranda</span>
+          </button>
+          <button class="btn-ghost" onclick="goTo('saran')">
+            Kirim Saran Lagi
+          </button>
+        </div>
+
+        <!-- Animasi bintang -->
+        <div class="star-field" aria-hidden="true">
+          <span></span><span></span><span></span><span></span> <span></span
+          ><span></span><span></span><span></span> <span></span><span></span>
+        </div>
+      </div>
+    </section>
+    <!-- ══════════════════════════════════════════
+       FOOTER COPYRIGHT
+  ══════════════════════════════════════════ -->
+    <footer id="site-footer">
+      <div class="footer-inner">
+        <div class="footer-logo">⬡ KELOMPOK 3</div>
+        <div class="footer-divider"></div>
+        <p class="footer-copy">
+          &copy; 2025 Kelompok 3 &mdash; XI IPA 2. Dibuat dengan
+          <span class="heart">♥</span> untuk tugas sekolah.
+        </p>
+        <div class="footer-divider"></div>
+        <div class="footer-members">
+          <span class="footer-guide">Ketua: Rayhan Maulana Putra</span>
+          <span class="sep">·</span>
+          <span>Devi Alvira Cahyaningrum</span>
+          <span class="sep">·</span>
+          <span>Muhammad Alif Mandala Putra</span>
+          <span class="sep">·</span>
+          <span>Nabil Dava M.Y</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
